@@ -2,6 +2,7 @@ export { AppButton } from './AppButton';
 export type { AppButtonVariant } from './AppButton';
 export { AppIcon } from './AppIcon';
 export { EmptyState } from './EmptyState';
+export { FilterChips } from './FilterChips';
 export { ErrorState } from './ErrorState';
 export { LoadingState } from './LoadingState';
 export { AppText } from './AppText';

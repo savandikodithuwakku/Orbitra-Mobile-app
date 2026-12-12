@@ -4,13 +4,16 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import {
   EmptyState,
   ErrorState,
+  FilterChips,
   LoadingState,
   SearchBar,
   ScreenContainer,
+  AppText,
 } from '@/components';
 import { ArticleCard } from '@/features/articles/components/ArticleCard';
 import { FavouriteButton } from '@/features/favourites/components/FavouriteButton';
 import { useGetArticlesQuery } from '@/features/articles/api/articlesApi';
+import { NEWS_SITES } from '@/features/articles/constants';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import type { HomeStackParamList } from '@/navigation/types';
 import { useTheme } from '@/theme/useTheme';
@@ -18,11 +21,16 @@ import { useTheme } from '@/theme/useTheme';
 type HomeScreenProps = NativeStackScreenProps<HomeStackParamList, 'Home'>;
 
 export function HomeScreen({ navigation }: HomeScreenProps) {
-  const { spacing } = useTheme();
+  const { colors, spacing } = useTheme();
   const [query, setQuery] = useState('');
+  const [selectedSite, setSelectedSite] =
+    useState<(typeof NEWS_SITES)[number]>('All');
   const debouncedQuery = useDebouncedValue(query.trim(), 400);
   const { data, isError, isLoading, isFetching, refetch } = useGetArticlesQuery(
-    { search: debouncedQuery },
+    {
+      search: debouncedQuery,
+      newsSite: selectedSite === 'All' ? undefined : selectedSite,
+    },
   );
 
   if (isLoading) {
@@ -66,11 +74,21 @@ export function HomeScreen({ navigation }: HomeScreenProps) {
           gap: spacing.md,
         }}
         ListHeaderComponent={
-          <SearchBar
-            value={query}
-            onChangeText={setQuery}
-            isFetching={isFetching}
-          />
+          <View style={{ gap: spacing.md }}>
+            <SearchBar
+              value={query}
+              onChangeText={setQuery}
+              isFetching={isFetching}
+            />
+            <FilterChips
+              options={NEWS_SITES}
+              selected={selectedSite}
+              onSelect={setSelectedSite}
+            />
+            <AppText variant="caption" style={{ color: colors.textMuted }}>
+              {data?.count ?? 0} results
+            </AppText>
+          </View>
         }
         ListEmptyComponent={
           <EmptyState
