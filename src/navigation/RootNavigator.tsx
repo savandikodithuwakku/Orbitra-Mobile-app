@@ -13,10 +13,11 @@ import {
 } from '@react-navigation/native-stack';
 import { StatusBar } from 'expo-status-bar';
 import { AppIcon, AppText, ScreenContainer } from '@/components';
-import { selectAuthStatus } from '@/features/auth/authSlice';
+import { selectAuthStatus, selectAuthUser } from '@/features/auth/authSlice';
 import { restoreSession } from '@/features/auth/authThunks';
 import { LoginScreen } from '@/features/auth/screens/LoginScreen';
 import { RegisterScreen } from '@/features/auth/screens/RegisterScreen';
+import { ProfileScreen } from '@/features/settings/screens/ProfileScreen';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import {
   type AppTabParamList,
@@ -85,15 +86,6 @@ function FavouritesScreen() {
   );
 }
 
-function ProfileScreen() {
-  return (
-    <PlaceholderScreen
-      title="Profile"
-      message="Your profile and settings will appear here."
-    />
-  );
-}
-
 function AuthNavigator() {
   const { colors, typography } = useTheme();
 
@@ -135,7 +127,10 @@ function HomeNavigator() {
       <HomeStack.Screen
         name="Home"
         component={HomeScreen}
-        options={{ title: 'Home' }}
+        options={{
+          title: 'Home',
+          headerRight: () => <HomeHeaderGreeting />,
+        }}
       />
       <HomeStack.Screen
         name="Details"
@@ -143,6 +138,25 @@ function HomeNavigator() {
         options={{ title: 'Details' }}
       />
     </HomeStack.Navigator>
+  );
+}
+
+function HomeHeaderGreeting() {
+  const user = useAppSelector(selectAuthUser);
+  const { colors, spacing } = useTheme();
+
+  if (!user) {
+    return null;
+  }
+
+  return (
+    <AppText
+      variant="caption"
+      accessibilityLabel={`Hi, ${user.firstName}`}
+      style={{ color: colors.primary, marginRight: spacing.sm }}
+    >
+      Hi, {user.firstName}
+    </AppText>
   );
 }
 
