@@ -18,6 +18,7 @@ import { restoreSession } from '@/features/auth/authThunks';
 import { LoginScreen } from '@/features/auth/screens/LoginScreen';
 import { RegisterScreen } from '@/features/auth/screens/RegisterScreen';
 import { ProfileScreen } from '@/features/settings/screens/ProfileScreen';
+import { HomeScreen } from '@/features/articles/screens/HomeScreen';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import {
   type AppTabParamList,
@@ -54,15 +55,6 @@ function PlaceholderScreen({
         <AppText variant="body">{message}</AppText>
       </View>
     </ScreenContainer>
-  );
-}
-
-function HomeScreen() {
-  return (
-    <PlaceholderScreen
-      title="Home"
-      message="The latest space news will appear here."
-    />
   );
 }
 
