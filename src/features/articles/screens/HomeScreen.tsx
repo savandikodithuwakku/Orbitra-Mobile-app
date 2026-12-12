@@ -1,14 +1,17 @@
+import { useState } from 'react';
 import { FlatList, View } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import {
   EmptyState,
   ErrorState,
   LoadingState,
+  SearchBar,
   ScreenContainer,
 } from '@/components';
 import { ArticleCard } from '@/features/articles/components/ArticleCard';
 import { FavouriteButton } from '@/features/favourites/components/FavouriteButton';
 import { useGetArticlesQuery } from '@/features/articles/api/articlesApi';
+import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import type { HomeStackParamList } from '@/navigation/types';
 import { useTheme } from '@/theme/useTheme';
 
@@ -16,7 +19,11 @@ type HomeScreenProps = NativeStackScreenProps<HomeStackParamList, 'Home'>;
 
 export function HomeScreen({ navigation }: HomeScreenProps) {
   const { spacing } = useTheme();
-  const { data, isError, isLoading, refetch } = useGetArticlesQuery({});
+  const [query, setQuery] = useState('');
+  const debouncedQuery = useDebouncedValue(query.trim(), 400);
+  const { data, isError, isLoading, isFetching, refetch } = useGetArticlesQuery(
+    { search: debouncedQuery },
+  );
 
   if (isLoading) {
     return (
@@ -26,7 +33,7 @@ export function HomeScreen({ navigation }: HomeScreenProps) {
     );
   }
 
-  if (isError) {
+  if (isError && !data) {
     return (
       <ScreenContainer>
         <ErrorState
@@ -58,6 +65,13 @@ export function HomeScreen({ navigation }: HomeScreenProps) {
           padding: spacing.md,
           gap: spacing.md,
         }}
+        ListHeaderComponent={
+          <SearchBar
+            value={query}
+            onChangeText={setQuery}
+            isFetching={isFetching}
+          />
+        }
         ListEmptyComponent={
           <EmptyState
             icon="globe"

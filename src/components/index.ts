@@ -8,3 +8,4 @@ export { AppText } from './AppText';
 export type { AppTextVariant } from './AppText';
 export { AppTextInput } from './AppTextInput';
 export { ScreenContainer } from './ScreenContainer';
+export { SearchBar } from './SearchBar';
