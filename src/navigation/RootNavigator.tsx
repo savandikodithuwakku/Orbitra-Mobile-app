@@ -15,6 +15,7 @@ import { StatusBar } from 'expo-status-bar';
 import { AppIcon, AppText, ScreenContainer } from '@/components';
 import { selectAuthStatus } from '@/features/auth/authSlice';
 import { restoreSession } from '@/features/auth/authThunks';
+import { LoginScreen } from '@/features/auth/screens/LoginScreen';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import {
   type AppTabParamList,
@@ -54,20 +55,11 @@ function PlaceholderScreen({
   );
 }
 
-function LoginScreen() {
-  return (
-    <PlaceholderScreen
-      title="Welcome back"
-      message="Sign in to continue your space journey."
-    />
-  );
-}
-
 function RegisterScreen() {
   return (
     <PlaceholderScreen
       title="Create account"
-      message="Join OrbitX and explore the universe."
+      message="Join Orbitra and explore the universe."
     />
   );
 }
@@ -125,7 +117,7 @@ function AuthNavigator() {
       <AuthStack.Screen
         name="Login"
         component={LoginScreen}
-        options={{ title: 'Welcome back' }}
+        options={{ title: 'Welcome back', headerShown: false }}
       />
       <AuthStack.Screen
         name="Register"

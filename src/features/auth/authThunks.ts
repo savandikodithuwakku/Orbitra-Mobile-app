@@ -2,14 +2,11 @@ import { createAsyncThunk } from '@reduxjs/toolkit';
 import { authApi } from './api/authApi';
 import { clearSession, setSession, setStatus, setToken } from './authSlice';
 import { deleteToken, getToken, saveToken } from './storage/tokenStorage';
-import type { LoginRequest } from './types';
+import type { LoginResponse } from './types';
 
-export const signIn = createAsyncThunk<void, LoginRequest>(
+export const signIn = createAsyncThunk<void, LoginResponse>(
   'auth/signIn',
-  async (credentials, { dispatch }) => {
-    const response = await dispatch(
-      authApi.endpoints.login.initiate(credentials),
-    ).unwrap();
+  async (response, { dispatch }) => {
     const { accessToken, ...user } = response;
 
     await saveToken(accessToken);
