@@ -1,0 +1,200 @@
+import { useState } from 'react';
+import { Image, Linking, Pressable, ScrollView, View } from 'react-native';
+import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import {
+  AppIcon,
+  AppText,
+  EmptyState,
+  ErrorState,
+  LoadingState,
+  ScreenContainer,
+} from '@/components';
+import { useGetArticleByIdQuery } from '@/features/articles/api/articlesApi';
+import type { HomeStackParamList } from '@/navigation/types';
+import { useTheme } from '@/theme/useTheme';
+
+type DetailsScreenProps = NativeStackScreenProps<HomeStackParamList, 'Details'>;
+
+function formatPublishedDate(value: string): string {
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) {
+    return value;
+  }
+
+  return new Intl.DateTimeFormat(undefined, {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  }).format(date);
+}
+
+export function DetailsScreen({ route }: DetailsScreenProps) {
+  const articleId = route.params.articleId;
+  const {
+    data: article,
+    error,
+    isError,
+    isLoading,
+    refetch,
+  } = useGetArticleByIdQuery(articleId);
+  const { colors, spacing, radius, typography } = useTheme();
+  const [failedImageUrl, setFailedImageUrl] = useState<string | null>(null);
+  const [linkError, setLinkError] = useState(false);
+
+  if (isLoading) {
+    return (
+      <ScreenContainer>
+        <LoadingState message="Loading article…" />
+      </ScreenContainer>
+    );
+  }
+
+  if (isError) {
+    const isNotFound =
+      typeof error === 'object' &&
+      error !== null &&
+      'status' in error &&
+      error.status === 404;
+
+    if (isNotFound) {
+      return (
+        <ScreenContainer>
+          <EmptyState
+            icon="file-text"
+            title="Article not found"
+            message="This article may have been removed or is no longer available."
+          />
+        </ScreenContainer>
+      );
+    }
+
+    return (
+      <ScreenContainer>
+        <ErrorState
+          message="We couldn’t load this article. Check your connection and try again."
+          onRetry={() => void refetch()}
+        />
+      </ScreenContainer>
+    );
+  }
+
+  if (!article) {
+    return (
+      <ScreenContainer>
+        <EmptyState
+          icon="file-text"
+          title="Article not found"
+          message="This article may have been removed or is no longer available."
+        />
+      </ScreenContainer>
+    );
+  }
+
+  const imageSize = spacing.xxl * 4;
+  const showImage =
+    Boolean(article.image_url) && failedImageUrl !== article.image_url;
+  const authors = article.authors.map(({ name }) => name).join(', ');
+
+  const openFullArticle = async () => {
+    setLinkError(false);
+
+    try {
+      await Linking.openURL(article.url);
+    } catch {
+      setLinkError(true);
+    }
+  };
+
+  return (
+    <ScreenContainer>
+      <ScrollView
+        contentContainerStyle={{
+          padding: spacing.lg,
+          gap: spacing.md,
+        }}
+      >
+        <View
+          style={{
+            width: '100%',
+            height: imageSize,
+            alignItems: 'center',
+            justifyContent: 'center',
+            overflow: 'hidden',
+            borderRadius: radius.lg,
+            backgroundColor: colors.surface,
+          }}
+        >
+          {showImage ? (
+            <Image
+              accessibilityLabel={article.title}
+              source={{ uri: article.image_url }}
+              onError={() => setFailedImageUrl(article.image_url)}
+              resizeMode="cover"
+              style={{ width: '100%', height: imageSize }}
+            />
+          ) : (
+            <AppIcon
+              name="image"
+              size={typography.fontSize.xxl}
+              color={colors.textMuted}
+            />
+          )}
+        </View>
+
+        <AppText variant="title">{article.title}</AppText>
+
+        <View style={{ gap: spacing.xs }}>
+          <AppText variant="body" style={{ color: colors.primary }}>
+            {article.news_site}
+          </AppText>
+          <AppText variant="caption">
+            Published {formatPublishedDate(article.published_at)}
+          </AppText>
+          <AppText variant="caption">
+            Authors: {authors || 'Not listed'}
+          </AppText>
+        </View>
+
+        <AppText variant="body">{article.summary}</AppText>
+
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Read full article"
+          onPress={() => void openFullArticle()}
+          style={({ pressed }) => ({
+            minHeight: spacing.xxl,
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: spacing.sm,
+            paddingHorizontal: spacing.md,
+            borderRadius: radius.md,
+            backgroundColor: colors.primary,
+            opacity: pressed ? 0.82 : 1,
+          })}
+        >
+          <AppText
+            style={{
+              color: colors.onPrimary,
+              fontWeight: typography.fontWeight.semibold,
+            }}
+          >
+            Read full article
+          </AppText>
+          <AppIcon
+            name="external-link"
+            size={typography.fontSize.md}
+            color={colors.onPrimary}
+          />
+        </Pressable>
+
+        {linkError ? (
+          <AppText variant="caption" style={{ color: colors.danger }}>
+            Unable to open this article link.
+          </AppText>
+        ) : null}
+      </ScrollView>
+    </ScreenContainer>
+  );
+}

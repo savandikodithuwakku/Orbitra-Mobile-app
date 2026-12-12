@@ -7,10 +7,7 @@ import {
   NavigationContainer,
   type Theme as NavigationTheme,
 } from '@react-navigation/native';
-import {
-  createNativeStackNavigator,
-  type NativeStackScreenProps,
-} from '@react-navigation/native-stack';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { StatusBar } from 'expo-status-bar';
 import { AppIcon, AppText, ScreenContainer } from '@/components';
 import { selectAuthStatus, selectAuthUser } from '@/features/auth/authSlice';
@@ -19,6 +16,7 @@ import { LoginScreen } from '@/features/auth/screens/LoginScreen';
 import { RegisterScreen } from '@/features/auth/screens/RegisterScreen';
 import { ProfileScreen } from '@/features/settings/screens/ProfileScreen';
 import { HomeScreen } from '@/features/articles/screens/HomeScreen';
+import { DetailsScreen } from '@/features/articles/screens/DetailsScreen';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import {
   type AppTabParamList,
@@ -55,17 +53,6 @@ function PlaceholderScreen({
         <AppText variant="body">{message}</AppText>
       </View>
     </ScreenContainer>
-  );
-}
-
-function DetailsScreen({
-  route,
-}: NativeStackScreenProps<HomeStackParamList, 'Details'>) {
-  return (
-    <PlaceholderScreen
-      title="Article details"
-      message={`Details for article ${route.params.articleId}.`}
-    />
   );
 }
 

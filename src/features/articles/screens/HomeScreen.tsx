@@ -15,9 +15,7 @@ type HomeScreenProps = NativeStackScreenProps<HomeStackParamList, 'Home'>;
 
 export function HomeScreen({ navigation }: HomeScreenProps) {
   const { spacing } = useTheme();
-  const { data, isError, isFetching, isLoading, refetch } = useGetArticlesQuery(
-    {},
-  );
+  const { data, isError, isLoading, refetch } = useGetArticlesQuery({});
 
   if (isLoading) {
     return (
@@ -65,8 +63,6 @@ export function HomeScreen({ navigation }: HomeScreenProps) {
             message="There are no space news articles to show right now."
           />
         }
-        refreshing={isFetching}
-        onRefresh={() => void refetch()}
         ListFooterComponent={<View style={{ height: spacing.md }} />}
       />
     </ScreenContainer>
