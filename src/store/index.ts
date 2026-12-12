@@ -11,9 +11,11 @@ import {
   persistStore,
 } from 'redux-persist';
 import settingsReducer from '@/features/settings/settingsSlice';
+import authReducer from '@/features/auth/authSlice';
 
 const rootReducer = combineReducers({
   settings: settingsReducer,
+  auth: authReducer,
 });
 
 const persistedReducer = persistReducer(
