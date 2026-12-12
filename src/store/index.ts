@@ -13,11 +13,13 @@ import {
 import settingsReducer from '@/features/settings/settingsSlice';
 import authReducer from '@/features/auth/authSlice';
 import { authApi } from '@/features/auth/api/authApi';
+import { articlesApi } from '@/features/articles/api/articlesApi';
 
 const rootReducer = combineReducers({
   settings: settingsReducer,
   auth: authReducer,
   [authApi.reducerPath]: authApi.reducer,
+  [articlesApi.reducerPath]: articlesApi.reducer,
 });
 
 const persistedReducer = persistReducer(
@@ -36,7 +38,7 @@ export const store = configureStore({
       serializableCheck: {
         ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
       },
-    }).concat(authApi.middleware),
+    }).concat(authApi.middleware, articlesApi.middleware),
 });
 
 export const persistor = persistStore(store);
