@@ -14,9 +14,11 @@ import settingsReducer from '@/features/settings/settingsSlice';
 import authReducer from '@/features/auth/authSlice';
 import { authApi } from '@/features/auth/api/authApi';
 import { articlesApi } from '@/features/articles/api/articlesApi';
+import favouritesReducer from '@/features/favourites/favouritesSlice';
 
 const rootReducer = combineReducers({
   settings: settingsReducer,
+  favourites: favouritesReducer,
   auth: authReducer,
   [authApi.reducerPath]: authApi.reducer,
   [articlesApi.reducerPath]: articlesApi.reducer,
@@ -26,7 +28,7 @@ const persistedReducer = persistReducer(
   {
     key: 'root',
     storage: AsyncStorage,
-    whitelist: ['settings'],
+    whitelist: ['settings', 'favourites'],
   },
   rootReducer,
 );
