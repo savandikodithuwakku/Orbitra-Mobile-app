@@ -17,6 +17,7 @@ import { RegisterScreen } from '@/features/auth/screens/RegisterScreen';
 import { ProfileScreen } from '@/features/settings/screens/ProfileScreen';
 import { HomeScreen } from '@/features/articles/screens/HomeScreen';
 import { DetailsScreen } from '@/features/articles/screens/DetailsScreen';
+import { FavouritesScreen } from '@/features/favourites/screens/FavouritesScreen';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import {
   type AppTabParamList,
@@ -28,42 +29,6 @@ import { useTheme } from '@/theme/useTheme';
 const AuthStack = createNativeStackNavigator<AuthStackParamList>();
 const HomeStack = createNativeStackNavigator<HomeStackParamList>();
 const AppTabs = createBottomTabNavigator<AppTabParamList>();
-
-function PlaceholderScreen({
-  title,
-  message,
-}: {
-  title: string;
-  message: string;
-}) {
-  const { spacing } = useTheme();
-
-  return (
-    <ScreenContainer>
-      <View
-        style={{
-          flex: 1,
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: spacing.sm,
-          padding: spacing.lg,
-        }}
-      >
-        <AppText variant="heading">{title}</AppText>
-        <AppText variant="body">{message}</AppText>
-      </View>
-    </ScreenContainer>
-  );
-}
-
-function FavouritesScreen() {
-  return (
-    <PlaceholderScreen
-      title="Favourites"
-      message="Your saved articles will appear here."
-    />
-  );
-}
 
 function AuthNavigator() {
   const { colors, typography } = useTheme();

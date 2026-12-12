@@ -1,15 +1,15 @@
 import { Pressable } from 'react-native';
 import { AppIcon } from '@/components';
-import type { Article } from '@/features/articles/types';
 import {
   selectIsFavourite,
   toggleFavourite,
+  type FavouriteArticle,
 } from '@/features/favourites/favouritesSlice';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { useTheme } from '@/theme/useTheme';
 
 type FavouriteButtonProps = {
-  article: Article;
+  article: FavouriteArticle;
 };
 
 export function FavouriteButton({ article }: FavouriteButtonProps) {
@@ -18,17 +18,7 @@ export function FavouriteButton({ article }: FavouriteButtonProps) {
   const { colors, spacing, radius, typography } = useTheme();
 
   const handlePress = () => {
-    dispatch(
-      toggleFavourite({
-        id: article.id,
-        title: article.title,
-        image_url: article.image_url,
-        news_site: article.news_site,
-        summary: article.summary,
-        published_at: article.published_at,
-        url: article.url,
-      }),
-    );
+    dispatch(toggleFavourite(article));
   };
 
   return (

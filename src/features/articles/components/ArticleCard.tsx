@@ -4,8 +4,19 @@ import { AppIcon, AppText } from '@/components';
 import { useTheme } from '@/theme/useTheme';
 import type { Article } from '../types';
 
+type ArticleCardData = Pick<
+  Article,
+  | 'id'
+  | 'title'
+  | 'url'
+  | 'image_url'
+  | 'news_site'
+  | 'summary'
+  | 'published_at'
+>;
+
 type ArticleCardProps = {
-  article: Article;
+  article: ArticleCardData;
   onPress: () => void;
   rightAccessory?: ReactNode;
 };
