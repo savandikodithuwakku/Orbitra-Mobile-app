@@ -7,4 +7,4 @@
 - UI: all colours/spacing/typography/radius from src/theme tokens (light+dark). Feather icons only (@expo/vector-icons). Touch targets >= 48dp. Use the attached OrbitX showcase as visual direction: dark space-inspired surfaces, bright purple accents, rounded article cards, clear typography, and consistent bottom tabs.
 - Feature-based folders: src/features/<feature>/{api,components,screens,hooks,types}. Keep API calls, state and UI separate.
 - No `any`. Small reusable components. After every change `npm run lint` and `npm run typecheck` must pass.
-- Do only what each prompt asks; don't add unrequested features or libraries.
+
