@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { ScrollView, View } from 'react-native';
+import { Provider } from 'react-redux';
+import { PersistGate } from 'redux-persist/integration/react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import {
   AppButton,
@@ -11,9 +13,12 @@ import {
 } from '@/components';
 import { ThemeProvider } from '@/theme/ThemeProvider';
 import { useTheme } from '@/theme/useTheme';
+import { selectThemeMode } from '@/features/settings/settingsSlice';
+import { persistor, store } from '@/store';
+import { useAppSelector } from '@/store/hooks';
 
 function ComponentShowcase() {
-  const { spacing } = useTheme();
+  const { spacing, mode } = useTheme();
   const [passwordVisible, setPasswordVisible] = useState(false);
 
   return (
@@ -65,7 +70,7 @@ function ComponentShowcase() {
         />
         <AppButton label="Loading" loading onPress={() => undefined} />
       </ScrollView>
-      <StatusBar style="light" />
+      <StatusBar style={mode === 'dark' ? 'light' : 'dark'} />
     </ScreenContainer>
   );
 }
@@ -73,9 +78,21 @@ function ComponentShowcase() {
 export default function App() {
   return (
     <SafeAreaProvider>
-      <ThemeProvider mode="dark">
-        <ComponentShowcase />
-      </ThemeProvider>
+      <Provider store={store}>
+        <PersistGate loading={null} persistor={persistor}>
+          <AppContent />
+        </PersistGate>
+      </Provider>
     </SafeAreaProvider>
+  );
+}
+
+function AppContent() {
+  const mode = useAppSelector(selectThemeMode);
+
+  return (
+    <ThemeProvider mode={mode}>
+      <ComponentShowcase />
+    </ThemeProvider>
   );
 }
