@@ -16,6 +16,7 @@ import { AppIcon, AppText, ScreenContainer } from '@/components';
 import { selectAuthStatus } from '@/features/auth/authSlice';
 import { restoreSession } from '@/features/auth/authThunks';
 import { LoginScreen } from '@/features/auth/screens/LoginScreen';
+import { RegisterScreen } from '@/features/auth/screens/RegisterScreen';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import {
   type AppTabParamList,
@@ -52,15 +53,6 @@ function PlaceholderScreen({
         <AppText variant="body">{message}</AppText>
       </View>
     </ScreenContainer>
-  );
-}
-
-function RegisterScreen() {
-  return (
-    <PlaceholderScreen
-      title="Create account"
-      message="Join Orbitra and explore the universe."
-    />
   );
 }
 
@@ -122,7 +114,7 @@ function AuthNavigator() {
       <AuthStack.Screen
         name="Register"
         component={RegisterScreen}
-        options={{ title: 'Create account' }}
+        options={{ title: 'Create account', headerShown: false }}
       />
     </AuthStack.Navigator>
   );
