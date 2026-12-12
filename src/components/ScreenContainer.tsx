@@ -8,11 +8,18 @@ type ScreenContainerProps = PropsWithChildren<{
   style?: StyleProp<ViewStyle>;
 }>;
 
-export function ScreenContainer({ children, edges, style }: ScreenContainerProps) {
+export function ScreenContainer({
+  children,
+  edges,
+  style,
+}: ScreenContainerProps) {
   const { colors } = useTheme();
 
   return (
-    <SafeAreaView edges={edges} style={[{ flex: 1, backgroundColor: colors.background }, style]}>
+    <SafeAreaView
+      edges={edges}
+      style={[{ flex: 1, backgroundColor: colors.background }, style]}
+    >
       {children}
     </SafeAreaView>
   );

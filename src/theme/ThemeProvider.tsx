@@ -8,7 +8,12 @@ type ThemeProviderProps = PropsWithChildren<{
 }>;
 
 export function ThemeProvider({ mode, children }: ThemeProviderProps) {
-  const theme = useMemo(() => (mode === 'dark' ? darkTheme : lightTheme), [mode]);
+  const theme = useMemo(
+    () => (mode === 'dark' ? darkTheme : lightTheme),
+    [mode],
+  );
 
-  return <ThemeContext.Provider value={theme}>{children}</ThemeContext.Provider>;
+  return (
+    <ThemeContext.Provider value={theme}>{children}</ThemeContext.Provider>
+  );
 }

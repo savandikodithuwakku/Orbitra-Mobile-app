@@ -27,7 +27,8 @@ export function AppButton({
 }: AppButtonProps) {
   const { colors, spacing, radius, typography } = useTheme();
   const isDisabled = disabled || loading;
-  const foregroundColor = variant === 'primary' ? colors.onPrimary : colors.primary;
+  const foregroundColor =
+    variant === 'primary' ? colors.onPrimary : colors.primary;
 
   return (
     <Pressable
@@ -44,7 +45,8 @@ export function AppButton({
           borderRadius: radius.md,
           borderWidth: variant === 'outline' ? 1 : 0,
           borderColor: colors.primary,
-          backgroundColor: variant === 'primary' ? colors.primary : 'transparent',
+          backgroundColor:
+            variant === 'primary' ? colors.primary : 'transparent',
           opacity: isDisabled ? 0.6 : pressed ? 0.82 : 1,
         },
         style,
@@ -54,7 +56,12 @@ export function AppButton({
       {loading ? (
         <ActivityIndicator color={foregroundColor} />
       ) : (
-        <AppText style={{ color: foregroundColor, fontWeight: typography.fontWeight.semibold }}>
+        <AppText
+          style={{
+            color: foregroundColor,
+            fontWeight: typography.fontWeight.semibold,
+          }}
+        >
           {label}
         </AppText>
       )}

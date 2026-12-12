@@ -18,13 +18,21 @@ function ComponentShowcase() {
 
   return (
     <ScreenContainer>
-      <ScrollView contentContainerStyle={{ padding: spacing.lg, gap: spacing.md }}>
+      <ScrollView
+        contentContainerStyle={{ padding: spacing.lg, gap: spacing.md }}
+      >
         <AppText variant="title">OrbitX</AppText>
         <AppText variant="heading">Reusable components</AppText>
         <AppText>Discover space and science with OrbitX.</AppText>
         <AppText variant="caption">Theme powered text styles</AppText>
 
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: spacing.sm,
+          }}
+        >
           <AppIcon name="star" />
           <AppText>Feather icon</AppText>
         </View>
@@ -42,13 +50,19 @@ function ComponentShowcase() {
           secureTextEntry={!passwordVisible}
           rightIcon={{
             name: passwordVisible ? 'eye-off' : 'eye',
-            accessibilityLabel: passwordVisible ? 'Hide password' : 'Show password',
+            accessibilityLabel: passwordVisible
+              ? 'Hide password'
+              : 'Show password',
             onPress: () => setPasswordVisible((visible) => !visible),
           }}
         />
 
         <AppButton label="Primary action" onPress={() => undefined} />
-        <AppButton label="Outline action" variant="outline" onPress={() => undefined} />
+        <AppButton
+          label="Outline action"
+          variant="outline"
+          onPress={() => undefined}
+        />
         <AppButton label="Loading" loading onPress={() => undefined} />
       </ScrollView>
       <StatusBar style="light" />

@@ -1,4 +1,9 @@
-import { Text, type StyleProp, type TextProps, type TextStyle } from 'react-native';
+import {
+  Text,
+  type StyleProp,
+  type TextProps,
+  type TextStyle,
+} from 'react-native';
 import { useTheme } from '@/theme/useTheme';
 
 export type AppTextVariant = 'title' | 'heading' | 'body' | 'caption';
@@ -34,5 +39,10 @@ export function AppText({ variant = 'body', style, ...props }: AppTextProps) {
     },
   };
 
-  return <Text {...props} style={[{ color: colors.text }, variantStyles[variant], style]} />;
+  return (
+    <Text
+      {...props}
+      style={[{ color: colors.text }, variantStyles[variant], style]}
+    />
+  );
 }
