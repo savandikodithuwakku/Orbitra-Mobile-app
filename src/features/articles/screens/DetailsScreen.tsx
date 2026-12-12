@@ -10,6 +10,7 @@ import {
   ScreenContainer,
 } from '@/components';
 import { useGetArticleByIdQuery } from '@/features/articles/api/articlesApi';
+import { FavouriteButton } from '@/features/favourites/components/FavouriteButton';
 import type { HomeStackParamList } from '@/navigation/types';
 import { useTheme } from '@/theme/useTheme';
 
@@ -140,6 +141,15 @@ export function DetailsScreen({ route }: DetailsScreenProps) {
               color={colors.textMuted}
             />
           )}
+          <View
+            style={{
+              position: 'absolute',
+              top: spacing.sm,
+              right: spacing.sm,
+            }}
+          >
+            <FavouriteButton article={article} />
+          </View>
         </View>
 
         <AppText variant="title">{article.title}</AppText>

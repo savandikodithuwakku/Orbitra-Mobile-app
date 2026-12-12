@@ -7,6 +7,7 @@ import {
   ScreenContainer,
 } from '@/components';
 import { ArticleCard } from '@/features/articles/components/ArticleCard';
+import { FavouriteButton } from '@/features/favourites/components/FavouriteButton';
 import { useGetArticlesQuery } from '@/features/articles/api/articlesApi';
 import type { HomeStackParamList } from '@/navigation/types';
 import { useTheme } from '@/theme/useTheme';
@@ -46,6 +47,7 @@ export function HomeScreen({ navigation }: HomeScreenProps) {
         renderItem={({ item }) => (
           <ArticleCard
             article={item}
+            rightAccessory={<FavouriteButton article={item} />}
             onPress={() =>
               navigation.navigate('Details', { articleId: item.id })
             }
