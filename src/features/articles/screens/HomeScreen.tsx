@@ -26,6 +26,9 @@ export function HomeScreen({ navigation }: HomeScreenProps) {
   const [selectedSite, setSelectedSite] =
     useState<(typeof NEWS_SITES)[number]>('All');
   const debouncedQuery = useDebouncedValue(query.trim(), 400);
+  const activeSearchTerm = query.trim();
+  const hasActiveFilters =
+    activeSearchTerm.length > 0 || selectedSite !== 'All';
   const { data, isError, isLoading, isFetching, refetch } = useGetArticlesQuery(
     {
       search: debouncedQuery,
@@ -41,7 +44,7 @@ export function HomeScreen({ navigation }: HomeScreenProps) {
     );
   }
 
-  if (isError && !data) {
+  if (isError && !data && !hasActiveFilters) {
     return (
       <ScreenContainer>
         <ErrorState
@@ -88,14 +91,40 @@ export function HomeScreen({ navigation }: HomeScreenProps) {
             <AppText variant="caption" style={{ color: colors.textMuted }}>
               {data?.count ?? 0} results
             </AppText>
+            {isError && data ? (
+              <ErrorState
+                message="We couldn’t load these articles. Check your connection and try again."
+                onRetry={() => void refetch()}
+              />
+            ) : null}
           </View>
         }
         ListEmptyComponent={
-          <EmptyState
-            icon="globe"
-            title="No articles yet"
-            message="There are no space news articles to show right now."
-          />
+          isError ? (
+            <ErrorState
+              message="We couldn’t load these articles. Check your connection and try again."
+              onRetry={() => void refetch()}
+            />
+          ) : hasActiveFilters ? (
+            <EmptyState
+              icon="globe"
+              title={`No results for "${activeSearchTerm || selectedSite}"`}
+              message="Try different keywords or choose another source."
+              action={{
+                label: 'Clear search & filters',
+                onPress: () => {
+                  setQuery('');
+                  setSelectedSite('All');
+                },
+              }}
+            />
+          ) : (
+            <EmptyState
+              icon="globe"
+              title="No articles yet"
+              message="There are no space news articles to show right now."
+            />
+          )
         }
         ListFooterComponent={<View style={{ height: spacing.md }} />}
       />
