@@ -12,10 +12,12 @@ import {
 } from 'redux-persist';
 import settingsReducer from '@/features/settings/settingsSlice';
 import authReducer from '@/features/auth/authSlice';
+import { authApi } from '@/features/auth/api/authApi';
 
 const rootReducer = combineReducers({
   settings: settingsReducer,
   auth: authReducer,
+  [authApi.reducerPath]: authApi.reducer,
 });
 
 const persistedReducer = persistReducer(
@@ -34,7 +36,7 @@ export const store = configureStore({
       serializableCheck: {
         ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
       },
-    }),
+    }).concat(authApi.middleware),
 });
 
 export const persistor = persistStore(store);

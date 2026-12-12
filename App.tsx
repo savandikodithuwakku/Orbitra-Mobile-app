@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { ScrollView, View } from 'react-native';
 import { Provider } from 'react-redux';
@@ -15,7 +15,8 @@ import { ThemeProvider } from '@/theme/ThemeProvider';
 import { useTheme } from '@/theme/useTheme';
 import { selectThemeMode } from '@/features/settings/settingsSlice';
 import { persistor, store } from '@/store';
-import { useAppSelector } from '@/store/hooks';
+import { useAppDispatch, useAppSelector } from '@/store/hooks';
+import { restoreSession } from '@/features/auth/authThunks';
 
 function ComponentShowcase() {
   const { spacing, mode } = useTheme();
@@ -88,7 +89,12 @@ export default function App() {
 }
 
 function AppContent() {
+  const dispatch = useAppDispatch();
   const mode = useAppSelector(selectThemeMode);
+
+  useEffect(() => {
+    dispatch(restoreSession());
+  }, [dispatch]);
 
   return (
     <ThemeProvider mode={mode}>

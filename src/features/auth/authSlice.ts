@@ -28,6 +28,9 @@ const authSlice = createSlice({
       state.token = action.payload.token;
       state.status = 'authenticated';
     },
+    setToken(state, action: PayloadAction<string>) {
+      state.token = action.payload;
+    },
     clearSession(state) {
       state.user = null;
       state.token = null;
@@ -39,7 +42,8 @@ const authSlice = createSlice({
   },
 });
 
-export const { setSession, clearSession, setStatus } = authSlice.actions;
+export const { setSession, setToken, clearSession, setStatus } =
+  authSlice.actions;
 export const selectAuthUser = (state: RootState) => state.auth.user;
 export const selectAuthToken = (state: RootState) => state.auth.token;
 export const selectAuthStatus = (state: RootState) => state.auth.status;
