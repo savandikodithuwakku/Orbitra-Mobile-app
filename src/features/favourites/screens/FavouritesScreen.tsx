@@ -1,11 +1,16 @@
-import { FlatList } from 'react-native';
+import { FlatList, Pressable, View } from 'react-native';
 import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
+import ReanimatedSwipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
+import Animated, { FadeOut, LinearTransition } from 'react-native-reanimated';
 import { ArticleCard } from '@/features/articles/components/ArticleCard';
-import { AppText, EmptyState, ScreenContainer } from '@/components';
+import { AppIcon, AppText, EmptyState, ScreenContainer } from '@/components';
 import { FavouriteButton } from '@/features/favourites/components/FavouriteButton';
-import { selectFavourites } from '@/features/favourites/favouritesSlice';
+import {
+  removeFavourite,
+  selectFavourites,
+} from '@/features/favourites/favouritesSlice';
 import type { AppTabParamList } from '@/navigation/types';
-import { useAppSelector } from '@/store/hooks';
+import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { useTheme } from '@/theme/useTheme';
 
 type FavouritesScreenProps = BottomTabScreenProps<
@@ -15,7 +20,8 @@ type FavouritesScreenProps = BottomTabScreenProps<
 
 export function FavouritesScreen({ navigation }: FavouritesScreenProps) {
   const favourites = useAppSelector(selectFavourites);
-  const { spacing } = useTheme();
+  const dispatch = useAppDispatch();
+  const { colors, spacing, radius, typography } = useTheme();
 
   return (
     <ScreenContainer>
@@ -23,16 +29,58 @@ export function FavouritesScreen({ navigation }: FavouritesScreenProps) {
         data={favourites}
         keyExtractor={(article) => String(article.id)}
         renderItem={({ item }) => (
-          <ArticleCard
-            article={item}
-            rightAccessory={<FavouriteButton article={item} />}
-            onPress={() =>
-              navigation.navigate('HomeTab', {
-                screen: 'Details',
-                params: { articleId: item.id },
-              })
-            }
-          />
+          <Animated.View
+            layout={LinearTransition}
+            exiting={FadeOut}
+            style={{ overflow: 'hidden', borderRadius: radius.md }}
+          >
+            <ReanimatedSwipeable
+              overshootRight={false}
+              renderRightActions={() => (
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={`Remove ${item.title} from favourites`}
+                  onPress={() => dispatch(removeFavourite(item.id))}
+                  style={{
+                    minWidth: spacing.xxl + spacing.md,
+                    minHeight: spacing.xxl,
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: spacing.xs,
+                    paddingHorizontal: spacing.sm,
+                    borderRadius: radius.md,
+                    backgroundColor: colors.danger,
+                  }}
+                >
+                  <AppIcon
+                    name="trash-2"
+                    size={typography.fontSize.md}
+                    color={colors.onPrimary}
+                  />
+                  <AppText
+                    variant="caption"
+                    style={{ color: colors.onPrimary }}
+                  >
+                    Remove
+                  </AppText>
+                </Pressable>
+              )}
+            >
+              <View style={{ backgroundColor: colors.background }}>
+                <ArticleCard
+                  article={item}
+                  rightAccessory={<FavouriteButton article={item} />}
+                  onPress={() =>
+                    navigation.navigate('HomeTab', {
+                      screen: 'Details',
+                      params: { articleId: item.id },
+                    })
+                  }
+                />
+              </View>
+            </ReanimatedSwipeable>
+          </Animated.View>
         )}
         contentContainerStyle={{
           flexGrow: 1,
