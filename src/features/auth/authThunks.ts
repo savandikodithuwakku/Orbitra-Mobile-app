@@ -4,6 +4,14 @@ import { clearSession, setSession, setStatus, setToken } from './authSlice';
 import { deleteToken, getToken, saveToken } from './storage/tokenStorage';
 import type { LoginResponse } from './types';
 
+function isUnauthorizedError(error: unknown): boolean {
+  if (typeof error !== 'object' || error === null || !('status' in error)) {
+    return false;
+  }
+
+  return error.status === 401 || error.status === 403;
+}
+
 export const signIn = createAsyncThunk<void, LoginResponse>(
   'auth/signIn',
   async (response, { dispatch }) => {
@@ -29,12 +37,15 @@ export const signOut = createAsyncThunk<void>(
 export const restoreSession = createAsyncThunk<void>(
   'auth/restoreSession',
   async (_argument, { dispatch }) => {
+    dispatch(setStatus('checking'));
+
     let token: string | null;
 
     try {
       token = await getToken();
     } catch {
       dispatch(clearSession());
+      dispatch(setStatus('restore-error'));
       return;
     }
 
@@ -43,7 +54,6 @@ export const restoreSession = createAsyncThunk<void>(
       return;
     }
 
-    dispatch(setStatus('checking'));
     dispatch(setToken(token));
 
     try {
@@ -52,13 +62,23 @@ export const restoreSession = createAsyncThunk<void>(
       ).unwrap();
 
       dispatch(setSession({ user, token }));
-    } catch {
-      try {
-        await deleteToken();
-      } finally {
+    } catch (error: unknown) {
+      if (isUnauthorizedError(error)) {
+        try {
+          await deleteToken();
+        } catch {
+          // Keep the UI session cleared even if secure storage is unavailable.
+        }
         dispatch(clearSession());
         dispatch(authApi.util.resetApiState());
+        return;
       }
+
+      // A network/server failure cannot establish that the saved token expired.
+      // Keep it in SecureStore so a retry after connectivity returns can restore it.
+      dispatch(clearSession());
+      dispatch(setStatus('restore-error'));
+      dispatch(authApi.util.resetApiState());
     }
   },
 );

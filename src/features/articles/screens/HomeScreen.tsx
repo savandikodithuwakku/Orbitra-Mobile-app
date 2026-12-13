@@ -36,33 +36,18 @@ export function HomeScreen({ navigation }: HomeScreenProps) {
   const activeSearchTerm = query.trim();
   const hasActiveFilters =
     activeSearchTerm.length > 0 || selectedSite !== 'All';
-  const { data, isError, isLoading, isFetching, refetch } = useGetArticlesQuery(
-    {
-      search: debouncedQuery,
-      newsSite: selectedSite === 'All' ? undefined : selectedSite,
-    },
-  );
-
-  if (isLoading) {
-    return (
-      <ScreenContainer>
-        <LoadingState message="Loading the latest space news…" />
-      </ScreenContainer>
+  const isDebouncing = activeSearchTerm !== debouncedQuery;
+  const { currentData, isError, isLoading, isFetching, refetch } =
+    useGetArticlesQuery(
+      {
+        search: debouncedQuery,
+        newsSite: selectedSite === 'All' ? undefined : selectedSite,
+      },
+      { skip: isDebouncing },
     );
-  }
-
-  if (isError && !data && !hasActiveFilters) {
-    return (
-      <ScreenContainer>
-        <ErrorState
-          message="We couldn’t load the latest articles. Check your connection and try again."
-          onRetry={() => void refetch()}
-        />
-      </ScreenContainer>
-    );
-  }
-
-  const articles = data?.results ?? [];
+  const isWaitingForResults =
+    isDebouncing || isLoading || (isFetching && !currentData);
+  const articles = isDebouncing ? [] : (currentData?.results ?? []);
 
   return (
     <ScreenContainer>
@@ -92,7 +77,7 @@ export function HomeScreen({ navigation }: HomeScreenProps) {
             <SearchBar
               value={query}
               onChangeText={setQuery}
-              isFetching={isFetching}
+              isFetching={isFetching || isDebouncing}
             />
             <FilterChips
               options={NEWS_SITES}
@@ -100,7 +85,9 @@ export function HomeScreen({ navigation }: HomeScreenProps) {
               onSelect={setSelectedSite}
             />
             <AppText variant="caption" style={{ color: colors.textMuted }}>
-              {data?.count ?? 0} results
+              {isWaitingForResults
+                ? 'Searching…'
+                : `${currentData?.count ?? 0} results`}
             </AppText>
             <ImageBackground
               accessibilityLabel="Space shuttle launching into the night sky"
@@ -137,7 +124,7 @@ export function HomeScreen({ navigation }: HomeScreenProps) {
                 </AppText>
               </View>
             </ImageBackground>
-            {isError && data ? (
+            {isError && currentData ? (
               <ErrorState
                 message="We couldn’t load these articles. Check your connection and try again."
                 onRetry={() => void refetch()}
@@ -146,7 +133,9 @@ export function HomeScreen({ navigation }: HomeScreenProps) {
           </View>
         }
         ListEmptyComponent={
-          isError ? (
+          isWaitingForResults ? (
+            <LoadingState message="Finding space news…" />
+          ) : isError ? (
             <ErrorState
               message="We couldn’t load these articles. Check your connection and try again."
               onRetry={() => void refetch()}
@@ -154,10 +143,10 @@ export function HomeScreen({ navigation }: HomeScreenProps) {
           ) : hasActiveFilters ? (
             <EmptyState
               icon="globe"
-              title={`No results for "${activeSearchTerm || selectedSite}"`}
+              title="No results found"
               message="Try different keywords or choose another source."
               action={{
-                label: 'Clear search & filters',
+                label: 'Clear search and filters',
                 onPress: () => {
                   setQuery('');
                   setSelectedSite('All');

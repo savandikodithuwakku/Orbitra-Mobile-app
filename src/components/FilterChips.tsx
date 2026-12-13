@@ -28,6 +28,7 @@ export function FilterChips<Option extends string>({
           <Pressable
             key={option}
             accessibilityRole="button"
+            accessibilityLabel={option}
             accessibilityState={{ selected: isSelected }}
             onPress={() => onSelect(option)}
             style={{

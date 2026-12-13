@@ -2,7 +2,8 @@ import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import type { RootState } from '@/store';
 import type { AuthUser } from './types';
 
-export type AuthStatus = 'checking' | 'authenticated' | 'unauthenticated';
+export type AuthStatus =
+  'checking' | 'authenticated' | 'unauthenticated' | 'restore-error';
 
 export type AuthState = {
   user: AuthUser | null;

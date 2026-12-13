@@ -9,7 +9,7 @@ import {
 } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { StatusBar } from 'expo-status-bar';
-import { AppIcon, AppText, ScreenContainer } from '@/components';
+import { AppIcon, AppText, ErrorState, ScreenContainer } from '@/components';
 import { selectAuthStatus, selectAuthUser } from '@/features/auth/authSlice';
 import { restoreSession } from '@/features/auth/authThunks';
 import { LoginScreen } from '@/features/auth/screens/LoginScreen';
@@ -205,6 +205,13 @@ export function RootNavigator() {
       <StatusBar style={mode === 'dark' ? 'light' : 'dark'} />
       {status === 'checking' ? (
         <LoadingScreen />
+      ) : status === 'restore-error' ? (
+        <ScreenContainer>
+          <ErrorState
+            message="We couldn’t verify your saved session. Check your connection and retry."
+            onRetry={() => void dispatch(restoreSession())}
+          />
+        </ScreenContainer>
       ) : (
         <NavigationContainer theme={navigationTheme}>
           {status === 'unauthenticated' ? (

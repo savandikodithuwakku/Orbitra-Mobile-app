@@ -6,6 +6,24 @@ import type {
   RegisterRequest,
 } from '../types';
 
+export function toAuthUser(response: AuthUser): AuthUser {
+  return {
+    id: response.id,
+    username: response.username,
+    email: response.email,
+    firstName: response.firstName,
+    lastName: response.lastName,
+    image: response.image,
+  };
+}
+
+export function toLoginResponse(response: LoginResponse): LoginResponse {
+  return {
+    ...toAuthUser(response),
+    accessToken: response.accessToken,
+  };
+}
+
 type StateWithAuthToken = {
   auth: {
     token: string | null;
@@ -33,9 +51,11 @@ export const authApi = createApi({
         method: 'POST',
         body: { username, password, expiresInMins: 60 },
       }),
+      transformResponse: toLoginResponse,
     }),
     getMe: builder.query<AuthUser, void>({
       query: () => '/auth/me',
+      transformResponse: toAuthUser,
     }),
     register: builder.mutation<AuthUser, RegisterRequest>({
       query: (body) => ({
@@ -43,6 +63,7 @@ export const authApi = createApi({
         method: 'POST',
         body,
       }),
+      transformResponse: toAuthUser,
     }),
   }),
 });

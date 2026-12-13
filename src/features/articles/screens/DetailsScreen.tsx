@@ -100,7 +100,12 @@ export function DetailsScreen({ route }: DetailsScreenProps) {
 
   const showImage =
     Boolean(article.image_url) && failedImageUrl !== article.image_url;
-  const authors = article.authors.map(({ name }) => name).join(', ');
+  const authors = Array.isArray(article.authors)
+    ? article.authors
+        .map((author) => author?.name)
+        .filter((name): name is string => Boolean(name?.trim()))
+        .join(', ')
+    : '';
 
   const openFullArticle = async () => {
     setLinkError(false);

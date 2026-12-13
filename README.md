@@ -99,6 +99,8 @@ src/
 
 Screens use hooks to request API data and dispatch Redux actions. RTK Query manages remote data and request states. Redux slices manage client state. Favourites and theme settings persist through AsyncStorage; the authentication token is stored separately in Expo SecureStore.
 
+Favourites and theme settings are device-wide for this app installation, not scoped to a signed-in account. Logging out does not remove saved favourites.
+
 ### Navigation
 
 ```text

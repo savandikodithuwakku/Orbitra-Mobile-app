@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { Controller, useForm } from 'react-hook-form';
@@ -61,13 +61,21 @@ export function LoginScreen({ navigation, route }: LoginScreenProps) {
   const [passwordVisible, setPasswordVisible] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
-  const { control, handleSubmit } = useForm<LoginFormValues>({
+  const { control, handleSubmit, reset } = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
       username: route.params?.username ?? '',
       password: '',
     },
   });
+
+  useEffect(() => {
+    const username = route.params?.username;
+
+    if (username) {
+      reset({ username, password: '' });
+    }
+  }, [reset, route.params?.username]);
 
   const onSubmit = async (values: LoginFormValues) => {
     setSubmitError(null);
