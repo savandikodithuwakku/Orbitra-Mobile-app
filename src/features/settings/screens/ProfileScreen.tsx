@@ -1,14 +1,19 @@
 import { useState } from 'react';
-import { Image, ScrollView, View } from 'react-native';
+import { Image, ScrollView, Switch, View } from 'react-native';
 import { AppButton, AppIcon, AppText, ScreenContainer } from '@/components';
 import { selectAuthUser } from '@/features/auth/authSlice';
 import { signOut } from '@/features/auth/authThunks';
+import {
+  selectThemeMode,
+  toggleThemeMode,
+} from '@/features/settings/settingsSlice';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { useTheme } from '@/theme/useTheme';
 
 export function ProfileScreen() {
   const dispatch = useAppDispatch();
   const user = useAppSelector(selectAuthUser);
+  const themeMode = useAppSelector(selectThemeMode);
   const { colors, spacing, radius } = useTheme();
   const [avatarFailed, setAvatarFailed] = useState(false);
   const avatarSize = spacing.xxl * 2;
@@ -91,6 +96,33 @@ export function ProfileScreen() {
             backgroundColor: colors.surface,
           }}
         >
+          <View
+            style={{
+              minHeight: spacing.xxl,
+              flexDirection: 'row',
+              alignItems: 'center',
+              gap: spacing.sm,
+            }}
+          >
+            <AppIcon name="moon" color={colors.textMuted} />
+            <AppText style={{ flex: 1 }}>Dark mode</AppText>
+            <Switch
+              accessibilityLabel="Dark mode"
+              value={themeMode === 'dark'}
+              onValueChange={() => {
+                dispatch(toggleThemeMode());
+              }}
+              trackColor={{ false: colors.border, true: colors.primary }}
+              thumbColor={colors.surface}
+              ios_backgroundColor={colors.border}
+            />
+          </View>
+          <View
+            style={{
+              height: 1,
+              backgroundColor: colors.border,
+            }}
+          />
           <View
             style={{
               flexDirection: 'row',
