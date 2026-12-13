@@ -43,7 +43,7 @@
   "scripts": {
     "lint": "eslint . --ext .js,.jsx,.ts,.tsx",
     "typecheck": "tsc --noEmit",
-    "test": "jest --passWithNoTests",
+    "test": "jest",
     "format": "prettier --write .",
     "start": "expo start",
     "android": "expo start --android",

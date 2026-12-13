@@ -1,6 +1,11 @@
-## Space background image
+## Space artwork
 
-`space-background.jpg` is an optimized version of NASA's International Space
-Station view of Earth at night, credited to NASA/Jessica Meir:
+These optimized artwork files were supplied for the Orbit app and are bundled
+locally so they are available without a network connection:
 
-https://www.nasa.gov/image-article/space-station-view-of-earth-at-night/
+- `earth-purple-horizon.jpg` — shared app background
+- `wormhole.jpg` — login and registration background
+- `rocket-launch.jpg` — Home screen banner and empty state
+- `moon-surface.jpg` — article details background and image fallback
+- `astronaut-on-moon.jpg` — Favourites background and empty state
+- `astronaut-portrait.jpg` — Profile background and avatar fallback

@@ -45,7 +45,9 @@ export function DetailsScreen({ route }: DetailsScreenProps) {
 
   if (isLoading) {
     return (
-      <ScreenContainer>
+      <ScreenContainer
+        backgroundImage={require('../../../../assets/moon-surface.jpg')}
+      >
         <LoadingState message="Loading article…" />
       </ScreenContainer>
     );
@@ -71,7 +73,9 @@ export function DetailsScreen({ route }: DetailsScreenProps) {
     }
 
     return (
-      <ScreenContainer>
+      <ScreenContainer
+        backgroundImage={require('../../../../assets/moon-surface.jpg')}
+      >
         <ErrorState
           message="We couldn’t load this article. Check your connection and try again."
           onRetry={() => void refetch()}
@@ -82,7 +86,9 @@ export function DetailsScreen({ route }: DetailsScreenProps) {
 
   if (!article) {
     return (
-      <ScreenContainer>
+      <ScreenContainer
+        backgroundImage={require('../../../../assets/moon-surface.jpg')}
+      >
         <EmptyState
           icon="file-text"
           title="Article not found"
@@ -108,7 +114,9 @@ export function DetailsScreen({ route }: DetailsScreenProps) {
   };
 
   return (
-    <ScreenContainer>
+    <ScreenContainer
+      backgroundImage={require('../../../../assets/moon-surface.jpg')}
+    >
       <ScrollView
         contentContainerStyle={{
           padding: spacing.lg,
@@ -135,10 +143,11 @@ export function DetailsScreen({ route }: DetailsScreenProps) {
               style={{ width: '100%', height: imageSize }}
             />
           ) : (
-            <AppIcon
-              name="image"
-              size={typography.fontSize.xxl}
-              color={colors.textMuted}
+            <Image
+              accessibilityLabel="Moon surface article artwork"
+              source={require('../../../../assets/moon-surface.jpg')}
+              resizeMode="cover"
+              style={{ width: '100%', height: imageSize }}
             />
           )}
           <View

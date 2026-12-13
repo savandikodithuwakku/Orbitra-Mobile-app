@@ -1,4 +1,4 @@
-import { View } from 'react-native';
+import { Image, View, type ImageSourcePropType } from 'react-native';
 import type { FeatherIconName } from './AppIcon';
 import { AppButton } from './AppButton';
 import { AppIcon } from './AppIcon';
@@ -9,13 +9,22 @@ type EmptyStateProps = {
   icon: FeatherIconName;
   title: string;
   message: string;
+  imageSource?: ImageSourcePropType;
+  imageAccessibilityLabel?: string;
   action?: {
     label: string;
     onPress: () => void;
   };
 };
 
-export function EmptyState({ icon, title, message, action }: EmptyStateProps) {
+export function EmptyState({
+  icon,
+  title,
+  message,
+  imageSource,
+  imageAccessibilityLabel,
+  action,
+}: EmptyStateProps) {
   const { colors, spacing } = useTheme();
 
   return (
@@ -28,7 +37,20 @@ export function EmptyState({ icon, title, message, action }: EmptyStateProps) {
         padding: spacing.lg,
       }}
     >
-      <AppIcon name={icon} size={spacing.xl} color={colors.textMuted} />
+      {imageSource ? (
+        <Image
+          accessibilityLabel={imageAccessibilityLabel}
+          source={imageSource}
+          resizeMode="cover"
+          style={{
+            width: spacing.xxl * 2.5,
+            height: spacing.xxl * 2,
+            borderRadius: spacing.md,
+          }}
+        />
+      ) : (
+        <AppIcon name={icon} size={spacing.xl} color={colors.textMuted} />
+      )}
       <AppText variant="heading" style={{ textAlign: 'center' }}>
         {title}
       </AppText>

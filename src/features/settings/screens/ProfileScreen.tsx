@@ -24,7 +24,9 @@ export function ProfileScreen() {
 
   if (!user) {
     return (
-      <ScreenContainer>
+      <ScreenContainer
+        backgroundImage={require('../../../../assets/astronaut-portrait.jpg')}
+      >
         <View
           style={{
             flex: 1,
@@ -40,7 +42,9 @@ export function ProfileScreen() {
   }
 
   return (
-    <ScreenContainer>
+    <ScreenContainer
+      backgroundImage={require('../../../../assets/astronaut-portrait.jpg')}
+    >
       <ScrollView
         contentContainerStyle={{
           flexGrow: 1,
@@ -74,7 +78,12 @@ export function ProfileScreen() {
               style={{ width: avatarSize, height: avatarSize }}
             />
           ) : (
-            <AppIcon name="user" size={spacing.xl} color={colors.primary} />
+            <Image
+              accessibilityLabel="Astronaut profile artwork"
+              source={require('../../../../assets/astronaut-portrait.jpg')}
+              resizeMode="cover"
+              style={{ width: avatarSize, height: avatarSize }}
+            />
           )}
         </View>
 

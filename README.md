@@ -1,4 +1,4 @@
-# Orbit
+# Orbitra
 
 Orbit is a space news discovery app for the **Space & Science** domain. It helps readers find current stories from across the space industry, search by keyword, filter by news source, and save articles to revisit later. Its “Smart search twist” is a debounced search bar combined with source chips, so search and filtering work together without sending a request for every keystroke.
 
@@ -42,13 +42,14 @@ The [Spaceflight News API v4](https://api.spaceflightnewsapi.net/v4) provides sp
 
 Add app screenshots in `screenshots/` and replace these placeholders:
 
-| Screen | Screenshot |
-| --- | --- |
-| Login | `screenshots/login.png` |
-| Home | `screenshots/home.png` |
-| Details | `screenshots/details.png` |
-| Favourites | `screenshots/favourites.png` |
-| Search + filter chips | `screenshots/search-and-filters.png` |
+| Screen                   | Screenshot                           |
+| ------------------------ | ------------------------------------ |
+| Login                    | `screenshots/login.png`              |
+| Home                     | `screenshots/home.png`               |
+| Details                  | `screenshots/details.png`            |
+| Favourites               | `screenshots/favourites.png`         |
+| Smart Search and filters | `screenshots/search-and-filters.png` |
+| No search results        | `screenshots/search-and-filters.png` |
 
 ## Architecture overview
 
@@ -83,15 +84,39 @@ npm run typecheck
 npm run format
 ```
 
-## Bonus features
+## Bonus feature
 
-- Search waits 400 ms after typing and combines with single-select news source chips.
-- Favourites can be toggled from article cards and details, or removed by swiping a row.
-- Favourites and the light/dark mode preference persist across app restarts.
-- Article details include author and publication information and can open the original story.
-- Registration form validates inputs and explains DummyJSON’s simulated registration behavior.
-- Accessible controls, loading/error/empty states, and a bundled NASA Earth-at-night background image.
+### Persistent Dark Mode
+
+Orbitra supports light and dark themes. Users can change the theme using the toggle on the Profile screen. The selected theme is stored using Redux Persist and AsyncStorage, so the preference is retained after restarting the application.
+
+## Additional features
+
+- Animated favourite button using React Native Reanimated.
+- Swipe-to-remove functionality in the Favourites screen.
+- Pull-to-refresh for article discovery, where supported.
+- Responsive layouts and accessible touch targets.
+- Component tests using React Native Testing Library.
+- Link to the full original article.
 
 ## Key decisions
 
-<!-- Add key decisions here. -->
+### 1. Why I chose Redux Toolkit and RTK Query
+
+I chose Redux Toolkit to manage shared application state such as authentication, favourites and theme settings. I used RTK Query to handle API requests because it simplifies fetching, caching, loading states and error handling. This also helps me keep the API logic separate from the UI components.
+
+### 2. Why I used separate storage mechanisms
+
+I used Expo SecureStore to save authentication tokens securely instead of using AsyncStorage. I used AsyncStorage with Redux Persist for favourites and theme preferences because these are ordinary application preferences that need to remain available after restarting the app.
+
+### 3. How I implemented Smart Search
+
+My assigned twist is Smart Search. I implemented a custom debounce hook that waits 400 milliseconds after the user stops typing before updating the search request. This reduces unnecessary API calls. I also added filter chips for news sources and an empty state with a clear option when no articles match.
+
+### 4. Why I chose Expo and TypeScript
+
+I chose Expo because it simplifies React Native development and testing on Android devices. TypeScript helps identify errors early and makes the navigation parameters, API responses and application state easier to maintain.
+
+### 5. Why I chose the Spaceflight News API
+
+I selected the Spaceflight News API because my assigned domain is Space & Science. It provides real article information, supports keyword searching and includes details such as article titles, images, summaries, sources and publication dates.

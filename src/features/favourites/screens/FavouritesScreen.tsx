@@ -24,7 +24,9 @@ export function FavouritesScreen({ navigation }: FavouritesScreenProps) {
   const { colors, spacing, radius, typography } = useTheme();
 
   return (
-    <ScreenContainer>
+    <ScreenContainer
+      backgroundImage={require('../../../../assets/astronaut-on-moon.jpg')}
+    >
       <FlatList
         data={favourites}
         keyExtractor={(article) => String(article.id)}
@@ -93,6 +95,8 @@ export function FavouritesScreen({ navigation }: FavouritesScreenProps) {
             icon="heart"
             title="No favourites yet"
             message="Save articles you want to read again here."
+            imageSource={require('../../../../assets/astronaut-on-moon.jpg')}
+            imageAccessibilityLabel="Astronaut standing on the Moon with Earth in the distance"
             action={{
               label: 'Browse articles',
               onPress: () => navigation.navigate('HomeTab', { screen: 'Home' }),

@@ -8,6 +8,8 @@ node_modules/
 dist/
 web-build/
 expo-env.d.ts
+.expo-start.log
+.expo-start.err.log
 
 # Native
 .kotlin/

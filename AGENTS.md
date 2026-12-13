@@ -25,9 +25,17 @@ Run lint and typecheck before declaring any task done.
 
 ## Navigation & Routing
 
-- Use **Expo Router** for all navigation. Routes live in `src/app/` — every file there is a screen, `_layout.tsx` files define navigators. Keep non-route code (components, hooks, utils) outside `src/app/`.
-- Import `Link`, `router`, and `useLocalSearchParams` from `expo-router`.
-- Docs: https://docs.expo.dev/router/introduction.md
+## Navigation & Routing
+
+- Use React Navigation, not Expo Router.
+- Use the existing typed navigation structure in
+  src/navigation/.
+- Keep the separate authentication stack.
+- Keep the bottom tabs: Home, Favourites, Profile.
+- Home contains the Home and Details screens.
+- Details receives only articleId.
+- Do not migrate the application to Expo Router.
+- Preserve the existing navigation architecture.
 
 ## Building with EAS
 

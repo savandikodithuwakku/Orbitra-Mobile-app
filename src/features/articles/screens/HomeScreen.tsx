@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FlatList, View } from 'react-native';
+import { FlatList, ImageBackground, View } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import {
   EmptyState,
@@ -21,7 +21,7 @@ import { useTheme } from '@/theme/useTheme';
 type HomeScreenProps = NativeStackScreenProps<HomeStackParamList, 'Home'>;
 
 export function HomeScreen({ navigation }: HomeScreenProps) {
-  const { colors, spacing } = useTheme();
+  const { colors, spacing, radius, typography } = useTheme();
   const [query, setQuery] = useState('');
   const [selectedSite, setSelectedSite] =
     useState<(typeof NEWS_SITES)[number]>('All');
@@ -91,6 +91,40 @@ export function HomeScreen({ navigation }: HomeScreenProps) {
             <AppText variant="caption" style={{ color: colors.textMuted }}>
               {data?.count ?? 0} results
             </AppText>
+            <ImageBackground
+              accessibilityLabel="Space shuttle launching into the night sky"
+              source={require('../../../../assets/rocket-launch.jpg')}
+              resizeMode="cover"
+              imageStyle={{ opacity: 0.9 }}
+              style={{
+                height: spacing.xxl * 3,
+                overflow: 'hidden',
+                borderRadius: radius.lg,
+              }}
+            >
+              <View
+                style={{
+                  flex: 1,
+                  justifyContent: 'flex-end',
+                  gap: spacing.xs,
+                  padding: spacing.md,
+                  backgroundColor: `${colors.background}70`,
+                }}
+              >
+                <AppText
+                  variant="caption"
+                  style={{
+                    color: colors.primary,
+                    fontWeight: typography.fontWeight.bold,
+                  }}
+                >
+                  SPACE &amp; SCIENCE
+                </AppText>
+                <AppText variant="heading">
+                  Discover the latest mission stories
+                </AppText>
+              </View>
+            </ImageBackground>
             {isError && data ? (
               <ErrorState
                 message="We couldn’t load these articles. Check your connection and try again."
@@ -123,6 +157,8 @@ export function HomeScreen({ navigation }: HomeScreenProps) {
               icon="globe"
               title="No articles yet"
               message="There are no space news articles to show right now."
+              imageSource={require('../../../../assets/rocket-launch.jpg')}
+              imageAccessibilityLabel="Rocket launching into space"
             />
           )
         }
