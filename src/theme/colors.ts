@@ -11,11 +11,11 @@ export const lightColors = {
 } as const;
 
 export const darkColors = {
-  background: '#0B0A18',
-  surface: '#171528',
+  background: '#090A18',
+  surface: '#171629',
   text: '#F7F4FF',
   textMuted: '#AAA4C2',
-  primary: '#A45BFF',
+  primary: '#A347FF',
   onPrimary: '#FFFFFF',
   border: '#302B46',
   danger: '#FF5D78',
