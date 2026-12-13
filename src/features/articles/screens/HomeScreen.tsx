@@ -1,5 +1,10 @@
 import { useState } from 'react';
-import { FlatList, ImageBackground, View } from 'react-native';
+import {
+  FlatList,
+  ImageBackground,
+  View,
+  useWindowDimensions,
+} from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import {
   EmptyState,
@@ -22,6 +27,8 @@ type HomeScreenProps = NativeStackScreenProps<HomeStackParamList, 'Home'>;
 
 export function HomeScreen({ navigation }: HomeScreenProps) {
   const { colors, spacing, radius, typography } = useTheme();
+  const { width } = useWindowDimensions();
+  const numColumns = width >= 600 ? 2 : 1;
   const [query, setQuery] = useState('');
   const [selectedSite, setSelectedSite] =
     useState<(typeof NEWS_SITES)[number]>('All');
@@ -60,11 +67,15 @@ export function HomeScreen({ navigation }: HomeScreenProps) {
   return (
     <ScreenContainer>
       <FlatList
+        key={numColumns}
         data={articles}
+        numColumns={numColumns}
+        columnWrapperStyle={numColumns > 1 ? { gap: spacing.md } : undefined}
         keyExtractor={(article) => String(article.id)}
         renderItem={({ item }) => (
           <ArticleCard
             article={item}
+            layout={numColumns > 1 ? 'vertical' : 'horizontal'}
             rightAccessory={<FavouriteButton article={item} />}
             onPress={() =>
               navigation.navigate('Details', { articleId: item.id })
@@ -97,7 +108,8 @@ export function HomeScreen({ navigation }: HomeScreenProps) {
               resizeMode="cover"
               imageStyle={{ opacity: 0.9 }}
               style={{
-                height: spacing.xxl * 3,
+                width: '100%',
+                aspectRatio: 16 / 7,
                 overflow: 'hidden',
                 borderRadius: radius.lg,
               }}

@@ -19,6 +19,7 @@ type ArticleCardProps = {
   article: ArticleCardData;
   onPress: () => void;
   rightAccessory?: ReactNode;
+  layout?: 'horizontal' | 'vertical';
 };
 
 function formatPublishedDate(value: string): string {
@@ -39,10 +40,11 @@ export function ArticleCard({
   article,
   onPress,
   rightAccessory,
+  layout = 'horizontal',
 }: ArticleCardProps) {
   const { colors, spacing, radius, typography } = useTheme();
   const [failedImageUrl, setFailedImageUrl] = useState<string | null>(null);
-  const imageSize = spacing.xxl + spacing.md + spacing.sm;
+  const isVertical = layout === 'vertical';
   const showImage =
     Boolean(article.image_url) && failedImageUrl !== article.image_url;
 
@@ -50,8 +52,10 @@ export function ArticleCard({
     <View
       style={{
         minHeight: spacing.xxl,
-        flexDirection: 'row',
-        alignItems: 'center',
+        flex: 1,
+        minWidth: 0,
+        flexDirection: isVertical ? 'column' : 'row',
+        alignItems: isVertical ? 'stretch' : 'center',
         gap: spacing.sm,
         padding: spacing.md,
         borderWidth: 1,
@@ -67,17 +71,18 @@ export function ArticleCard({
         onPress={onPress}
         style={({ pressed }) => ({
           flex: 1,
+          minWidth: spacing.xxl,
           minHeight: spacing.xxl,
-          flexDirection: 'row',
-          alignItems: 'center',
+          flexDirection: isVertical ? 'column' : 'row',
+          alignItems: isVertical ? 'stretch' : 'center',
           gap: spacing.md,
           opacity: pressed ? 0.82 : 1,
         })}
       >
         <View
           style={{
-            width: imageSize,
-            height: imageSize,
+            width: isVertical ? '100%' : '30%',
+            aspectRatio: isVertical ? 16 / 9 : 1,
             alignItems: 'center',
             justifyContent: 'center',
             overflow: 'hidden',
@@ -91,7 +96,7 @@ export function ArticleCard({
               source={{ uri: article.image_url }}
               onError={() => setFailedImageUrl(article.image_url)}
               resizeMode="cover"
-              style={{ width: imageSize, height: imageSize }}
+              style={{ width: '100%', height: '100%' }}
             />
           ) : (
             <AppIcon
@@ -135,7 +140,14 @@ export function ArticleCard({
       </Pressable>
 
       {rightAccessory ? (
-        <View style={{ justifyContent: 'center' }}>{rightAccessory}</View>
+        <View
+          style={{
+            alignItems: isVertical ? 'flex-end' : undefined,
+            justifyContent: 'center',
+          }}
+        >
+          {rightAccessory}
+        </View>
       ) : null}
     </View>
   );

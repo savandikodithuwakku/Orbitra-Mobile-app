@@ -16,7 +16,6 @@ export function ProfileScreen() {
   const themeMode = useAppSelector(selectThemeMode);
   const { colors, spacing, radius } = useTheme();
   const [avatarFailed, setAvatarFailed] = useState(false);
-  const avatarSize = spacing.xxl * 2;
 
   const handleLogout = () => {
     void dispatch(signOut());
@@ -47,6 +46,9 @@ export function ProfileScreen() {
     >
       <ScrollView
         contentContainerStyle={{
+          width: '100%',
+          maxWidth: spacing.xxl * 9,
+          alignSelf: 'center',
           flexGrow: 1,
           alignItems: 'center',
           justifyContent: 'center',
@@ -58,8 +60,9 @@ export function ProfileScreen() {
 
         <View
           style={{
-            width: avatarSize,
-            height: avatarSize,
+            width: '34%',
+            maxWidth: spacing.xxl * 3,
+            aspectRatio: 1,
             alignItems: 'center',
             justifyContent: 'center',
             overflow: 'hidden',
@@ -75,14 +78,14 @@ export function ProfileScreen() {
               source={{ uri: user.image }}
               onError={() => setAvatarFailed(true)}
               resizeMode="cover"
-              style={{ width: avatarSize, height: avatarSize }}
+              style={{ width: '100%', height: '100%' }}
             />
           ) : (
             <Image
               accessibilityLabel="Astronaut profile artwork"
               source={require('../../../../assets/astronaut-portrait.jpg')}
               resizeMode="cover"
-              style={{ width: avatarSize, height: avatarSize }}
+              style={{ width: '100%', height: '100%' }}
             />
           )}
         </View>

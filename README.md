@@ -120,3 +120,13 @@ I chose Expo because it simplifies React Native development and testing on Andro
 ### 5. Why I chose the Spaceflight News API
 
 I selected the Spaceflight News API because my assigned domain is Space & Science. It provides real article information, supports keyword searching and includes details such as article titles, images, summaries, sources and publication dates.
+
+## Developer
+
+- **Name:** Savandi Kodithuwakku
+- **Index Number:** 234112H
+- **Module:** IN3210 – Cross-Platform Mobile Development
+- **University:** University of Moratuwa
+- **Assignment:** Assignment 2 – Build Your Own Discovery App
+- **Domain:** Space & Science
+- **Assigned Twist:** Smart Search

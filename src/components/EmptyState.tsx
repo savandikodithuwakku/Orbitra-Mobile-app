@@ -25,7 +25,7 @@ export function EmptyState({
   imageAccessibilityLabel,
   action,
 }: EmptyStateProps) {
-  const { colors, spacing } = useTheme();
+  const { colors, spacing, radius } = useTheme();
 
   return (
     <View
@@ -43,9 +43,10 @@ export function EmptyState({
           source={imageSource}
           resizeMode="cover"
           style={{
-            width: spacing.xxl * 2.5,
-            height: spacing.xxl * 2,
-            borderRadius: spacing.md,
+            width: '100%',
+            maxWidth: spacing.xxl * 3,
+            aspectRatio: 3 / 2,
+            borderRadius: radius.md,
           }}
         />
       ) : (

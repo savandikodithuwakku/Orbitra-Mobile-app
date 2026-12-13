@@ -94,6 +94,9 @@ export function LoginScreen({ navigation, route }: LoginScreenProps) {
         <ScrollView
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={{
+            width: '100%',
+            maxWidth: spacing.xxl * 10,
+            alignSelf: 'center',
             flexGrow: 1,
             justifyContent: 'center',
             padding: spacing.lg,
@@ -228,7 +231,11 @@ export function LoginScreen({ navigation, route }: LoginScreenProps) {
               accessibilityLabel="Register for an account"
               onPress={() => navigation.navigate('Register')}
               hitSlop={spacing.sm}
-              style={{ minHeight: spacing.xxl, justifyContent: 'center' }}
+              style={{
+                minWidth: spacing.xxl,
+                minHeight: spacing.xxl,
+                justifyContent: 'center',
+              }}
             >
               <AppText style={{ color: colors.primary }}>Register</AppText>
             </Pressable>

@@ -98,7 +98,6 @@ export function DetailsScreen({ route }: DetailsScreenProps) {
     );
   }
 
-  const imageSize = spacing.xxl * 4;
   const showImage =
     Boolean(article.image_url) && failedImageUrl !== article.image_url;
   const authors = article.authors.map(({ name }) => name).join(', ');
@@ -119,6 +118,9 @@ export function DetailsScreen({ route }: DetailsScreenProps) {
     >
       <ScrollView
         contentContainerStyle={{
+          width: '100%',
+          maxWidth: spacing.xxl * 12,
+          alignSelf: 'center',
           padding: spacing.lg,
           gap: spacing.md,
         }}
@@ -126,7 +128,7 @@ export function DetailsScreen({ route }: DetailsScreenProps) {
         <View
           style={{
             width: '100%',
-            height: imageSize,
+            aspectRatio: 16 / 9,
             alignItems: 'center',
             justifyContent: 'center',
             overflow: 'hidden',
@@ -140,14 +142,14 @@ export function DetailsScreen({ route }: DetailsScreenProps) {
               source={{ uri: article.image_url }}
               onError={() => setFailedImageUrl(article.image_url)}
               resizeMode="cover"
-              style={{ width: '100%', height: imageSize }}
+              style={{ width: '100%', height: '100%' }}
             />
           ) : (
             <Image
               accessibilityLabel="Moon surface article artwork"
               source={require('../../../../assets/moon-surface.jpg')}
               resizeMode="cover"
-              style={{ width: '100%', height: imageSize }}
+              style={{ width: '100%', height: '100%' }}
             />
           )}
           <View
@@ -182,6 +184,7 @@ export function DetailsScreen({ route }: DetailsScreenProps) {
           accessibilityLabel="Read full article"
           onPress={() => void openFullArticle()}
           style={({ pressed }) => ({
+            minWidth: spacing.xxl,
             minHeight: spacing.xxl,
             flexDirection: 'row',
             alignItems: 'center',

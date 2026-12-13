@@ -1,4 +1,4 @@
-import { FlatList, Pressable, View } from 'react-native';
+import { FlatList, Pressable, View, useWindowDimensions } from 'react-native';
 import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import ReanimatedSwipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
 import Animated, { FadeOut, LinearTransition } from 'react-native-reanimated';
@@ -22,19 +22,24 @@ export function FavouritesScreen({ navigation }: FavouritesScreenProps) {
   const favourites = useAppSelector(selectFavourites);
   const dispatch = useAppDispatch();
   const { colors, spacing, radius, typography } = useTheme();
+  const { width } = useWindowDimensions();
+  const numColumns = width >= 600 ? 2 : 1;
 
   return (
     <ScreenContainer
       backgroundImage={require('../../../../assets/astronaut-on-moon.jpg')}
     >
       <FlatList
+        key={numColumns}
         data={favourites}
+        numColumns={numColumns}
+        columnWrapperStyle={numColumns > 1 ? { gap: spacing.md } : undefined}
         keyExtractor={(article) => String(article.id)}
         renderItem={({ item }) => (
           <Animated.View
             layout={LinearTransition}
             exiting={FadeOut}
-            style={{ overflow: 'hidden', borderRadius: radius.md }}
+            style={{ flex: 1, overflow: 'hidden', borderRadius: radius.md }}
           >
             <ReanimatedSwipeable
               overshootRight={false}
@@ -72,6 +77,7 @@ export function FavouritesScreen({ navigation }: FavouritesScreenProps) {
               <View style={{ backgroundColor: colors.background }}>
                 <ArticleCard
                   article={item}
+                  layout={numColumns > 1 ? 'vertical' : 'horizontal'}
                   rightAccessory={<FavouriteButton article={item} />}
                   onPress={() =>
                     navigation.navigate('HomeTab', {

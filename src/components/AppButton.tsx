@@ -40,6 +40,7 @@ export function AppButton({
         {
           alignItems: 'center',
           justifyContent: 'center',
+          minWidth: spacing.xxl,
           minHeight: spacing.xxl,
           paddingHorizontal: spacing.md,
           borderRadius: radius.md,
@@ -50,7 +51,7 @@ export function AppButton({
           opacity: isDisabled ? 0.6 : pressed ? 0.82 : 1,
         },
         style,
-        { minHeight: spacing.xxl },
+        { minWidth: spacing.xxl, minHeight: spacing.xxl },
       ]}
     >
       {loading ? (

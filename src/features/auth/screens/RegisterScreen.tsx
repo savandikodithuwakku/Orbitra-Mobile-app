@@ -115,6 +115,9 @@ export function RegisterScreen({ navigation }: RegisterScreenProps) {
         <ScrollView
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={{
+            width: '100%',
+            maxWidth: spacing.xxl * 10,
+            alignSelf: 'center',
             flexGrow: 1,
             justifyContent: 'center',
             padding: spacing.lg,
